@@ -15,7 +15,17 @@ import { Hero } from './components/Hero';
 import { AboutSection } from './components/AboutSection';
 import { RoomsSection } from './components/RoomsSection';
 
-// Lazy-load secondary below-the-fold sections to reduce initial JS parse/load time
+// Lazy-load secondary below-the-fold sections to keep initial load fast
+const CurrencyCalculatorSection = lazy(() =>
+  import('./components/CurrencyCalculatorSection').then((m) => ({
+    default: m.CurrencyCalculatorSection,
+  })),
+);
+const ExploreMassingaSection = lazy(() =>
+  import('./components/ExploreMassingaSection').then((m) => ({
+    default: m.ExploreMassingaSection,
+  })),
+);
 const GallerySection = lazy(() =>
   import('./components/GallerySection').then((m) => ({
     default: m.GallerySection,
@@ -53,7 +63,6 @@ export default function App() {
   );
   const [weatherError, setWeatherError] = useState(false);
 
-  // Initialize theme from localStorage or system preference
   const [isDark, setIsDark] = useState<boolean>(() => {
     try {
       const stored = localStorage.getItem('mgh_theme');
@@ -79,7 +88,6 @@ export default function App() {
     }
   }, [isDark]);
 
-  // Fetch Massinga real-time weather once on mount
   useEffect(() => {
     const controller = new AbortController();
     const { lat, lon } = GUEST_HOUSE_INFO.coordinates;
@@ -132,15 +140,20 @@ export default function App() {
               </div>
             }
           >
+            <CurrencyCalculatorSection />
+            <ExploreMassingaSection />
             <GallerySection />
-            <LocationWeatherSection
-              massingaWeather={massingaWeather}
-              weatherError={weatherError}
-            />
             <BookingSection
               selectedRoom={selectedRoom}
               onChangeRoom={setSelectedRoom}
             />
+            <LocationWeatherSection
+              massingaWeather={massingaWeather}
+              weatherError={weatherError}
+            />
+            <div className="mx-auto max-w-[1160px] px-5 sm:px-6">
+              <hr className="border-[#1F2A30]/10 dark:border-[#EEE7DA]/10" />
+            </div>
             <ReviewsSection />
             <NewsletterSection />
           </Suspense>

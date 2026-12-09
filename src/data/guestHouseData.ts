@@ -1,9 +1,18 @@
 /**
- * @fileoverview Centralized content, pricing, contact info, and edited real
- * property photos for Massinga Guest House (Massinga, Moçambique).
+ * @fileoverview Centralized content, pricing, contact info, Massinga attractions,
+ * travel tips, and edited real property photos for Massinga Guest House.
  */
 
-import type { GalleryItem, NavLinkItem, OptimizedImageSource, Review, Room } from '../types';
+import type {
+  CurrencyCode,
+  GalleryItem,
+  LocalPointOfInterest,
+  NavLinkItem,
+  OptimizedImageSource,
+  Review,
+  Room,
+  TravelTip,
+} from '../types';
 
 /** Helper to construct optimized WebP + JPEG image source definitions */
 function realPhoto(
@@ -45,9 +54,9 @@ export const GUEST_HOUSE_INFO = {
 } as const;
 
 export const PRIMARY_NAV_LINKS: NavLinkItem[] = [
-  { href: '#sobre', label: 'Sobre' },
   { href: '#quartos', label: 'Quartos' },
   { href: '#galeria', label: 'Galeria' },
+  { href: '#explorar', label: 'Explorar' },
   { href: '#localizacao', label: 'Localização' },
   { href: '#comentarios', label: 'Comentários' },
 ];
@@ -57,11 +66,18 @@ export const SIDE_MENU_LINKS: NavLinkItem[] = [
   { href: '#sobre', label: 'Sobre nós' },
   { href: '#quartos', label: 'Quartos e Preços' },
   { href: '#galeria', label: 'Galeria de Fotos' },
+  { href: '#explorar', label: 'Massinga e Praias' },
+  { href: '#cambio', label: 'Calculadora de Moeda' },
   { href: '#localizacao', label: 'Localização e Tempo' },
   { href: '#reservas', label: 'Fazer Reserva' },
   { href: '#comentarios', label: 'Comentários' },
   { href: '#contacto', label: 'Contacto' },
 ];
+
+export const HEADER_BG_IMAGE = {
+  webp: '/imagens/real/foto27.webp',
+  fallback: '/imagens/real/foto27.jpg',
+};
 
 export const HERO_IMAGE: OptimizedImageSource = realPhoto(
   'foto16',
@@ -233,6 +249,126 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     image: realPhoto('foto27', 'Varanda do piso superior com vista para o pátio'),
   },
 ];
+
+export const LOCAL_POIS: LocalPointOfInterest[] = [
+  {
+    id: 'poi-morrungulo',
+    name: 'Praia de Morrungulo',
+    category: 'praias',
+    distanceLabel: '≈ 18 km',
+    driveTimeLabel: '25 min de carro',
+    summary:
+      'Baía tranquila de águas cristalinas rodeada por coqueiros, ideal para banhos de mar, snorkeling e pôr do sol.',
+    bestTime: 'Manhã cedo ou final de tarde',
+    highlights: [
+      'Aguas calmas para nadar e mergulho',
+      'Coqueiral extenso junto ao Índico',
+      'Restaurantes de marisco fresco na costa',
+    ],
+    mapsQuery: 'Praia+de+Morrungulo+Massinga+Mozambique',
+  },
+  {
+    id: 'poi-pomene',
+    name: 'Reserva e Praia de Pomene',
+    category: 'praias',
+    distanceLabel: '≈ 48 km',
+    driveTimeLabel: '55 min (recomendado 4x4)',
+    summary:
+      'Península cénica onde o estuário de mangais encontra o Oceano Índico, famosa pela natureza preservada.',
+    bestTime: 'Dia inteiro (saída após o pequeno-almoço)',
+    highlights: [
+      'Estuário tranquilo e dunas douradas',
+      'Observação de aves e vida marinha',
+      'Passeios fotográficos em paisagem virgem',
+    ],
+    mapsQuery: 'Pomene+Inhambane+Mozambique',
+  },
+  {
+    id: 'poi-barra-tofo',
+    name: 'Praia da Barra e Praia do Tofo',
+    category: 'praias',
+    distanceLabel: '≈ 115 km',
+    driveTimeLabel: '1 h 45 min pela EN1',
+    summary:
+      'Destino costeiro vibrante a sul de Massinga, conhecido pelo surf, mergulho com tubarões-baleia e artesanato.',
+    bestTime: 'Excursão de um dia',
+    highlights: [
+      'Mergulho e passeios de barco no oceano',
+      'Feiras de artesanato local',
+      'Miradouros sobre a baía de Inhambane',
+    ],
+    mapsQuery: 'Praia+do+Tofo+Inhambane+Mozambique',
+  },
+  {
+    id: 'poi-mercado',
+    name: 'Mercado Municipal de Massinga',
+    category: 'locais',
+    distanceLabel: '≈ 2 km',
+    driveTimeLabel: '5 min de carro',
+    summary:
+      'Centro comercial vibrante da vila onde encontra fruta tropical fresca, castanha de caju, coco verde e produtos locais.',
+    bestTime: '07:00 às 12:00',
+    highlights: [
+      'Castanha de caju e cocos frescos da região',
+      'Fruta da época (manga, papaia, ananás)',
+      'Ambiente autêntico da vila de Massinga',
+    ],
+    mapsQuery: 'Massinga+Market+Inhambane+Mozambique',
+  },
+  {
+    id: 'poi-chilongua',
+    name: 'Zona Chilongua e Serviços EN1',
+    category: 'locais',
+    distanceLabel: 'A poucos passos',
+    driveTimeLabel: '2 min a pé',
+    summary:
+      'Ponto estratégico junto às bombas de combustível Chilongua, com fácil abastecimento, caixas ATM e acesso direto à EN1.',
+    bestTime: 'Disponível todo o dia',
+    highlights: [
+      'Abastecimento de combustível sem desvios',
+      'Acesso direto à Estrada Nacional nº 1',
+      'Lojas e serviços essenciais nas imediações',
+    ],
+    mapsQuery: '-23.31517477522406,35.3759420188124',
+  },
+];
+
+export const TRAVEL_TIPS: TravelTip[] = [
+  {
+    id: 'tip-1',
+    title: 'Viagens pela EN1 sem pressa',
+    description:
+      'Massinga fica a meio caminho estratégico entre Maputo/Xai-Xai e Vilankulo/Beira. Aproveite para pernoitar descansado e retomar viagem ao amanhecer.',
+  },
+  {
+    id: 'tip-2',
+    title: 'Pagamentos locais simplificados',
+    description:
+      'Tenha sempre algum numerário em Meticais (MT) para mercados e portagens, além de M-Pesa ou e-Mola que são amplamente aceites na vila e no Guest House.',
+  },
+  {
+    id: 'tip-3',
+    title: 'Preparação para as praias',
+    description:
+      'Para visitar Morrungulo ou Pomene, leve protetor solar, chapéu e água. Na maré vazia, as piscinas naturais perto da costa são ideais para famílias.',
+  },
+  {
+    id: 'tip-4',
+    title: 'Gastronomia local da região',
+    description:
+      'Experimente pratos típicos de Inhambane com leite de coco (matapa ou caril de marisco) e água de coco fresca vendida ao longo da estrada.',
+  },
+];
+
+export const CURRENCY_META: Record<
+  CurrencyCode,
+  { name: string; symbol: string; fallbackRateFromMzn: number }
+> = {
+  MZN: { name: 'Metical Moçambicano', symbol: 'MT', fallbackRateFromMzn: 1 },
+  ZAR: { name: 'Rand Sul-Africano', symbol: 'R', fallbackRateFromMzn: 0.285 },
+  USD: { name: 'Dólar Americano', symbol: '$', fallbackRateFromMzn: 0.01565 },
+  EUR: { name: 'Euro', symbol: '€', fallbackRateFromMzn: 0.0145 },
+};
 
 export const INITIAL_REVIEWS: Review[] = [
   {

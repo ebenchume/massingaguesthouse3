@@ -6,10 +6,14 @@ export type RoomType = 'Quarto Casal' | 'Quarto King' | 'Quarto Duplo';
 
 export type GalleryCategory = 'todos' | 'quartos' | 'espacos';
 
+export type PoiCategory = 'todos' | 'praias' | 'locais' | 'dicas';
+
+export type CurrencyCode = 'MZN' | 'ZAR' | 'USD' | 'EUR';
+
 export interface OptimizedImageSource {
-  /** Optimized desktop WebP path (1200px) */
+  /** Optimized desktop WebP path (1000px) */
   webp: string;
-  /** Optimized compact WebP path (720px) for cards and mobile screens */
+  /** Optimized compact WebP path (640px) for cards and mobile screens */
   webpSmall: string;
   /** Fallback JPEG path */
   fallback: string;
@@ -36,6 +40,31 @@ export interface GalleryItem {
   subtitle: string;
   category: Exclude<GalleryCategory, 'todos'>;
   image: OptimizedImageSource;
+}
+
+export interface LocalPointOfInterest {
+  id: string;
+  name: string;
+  category: Exclude<PoiCategory, 'todos' | 'dicas'>;
+  distanceLabel: string;
+  driveTimeLabel: string;
+  summary: string;
+  bestTime: string;
+  highlights: string[];
+  mapsQuery: string;
+}
+
+export interface TravelTip {
+  id: string;
+  title: string;
+  description: string;
+}
+
+export interface ExchangeRatesSnapshot {
+  base: 'MZN';
+  rates: Record<CurrencyCode, number>;
+  isLive: boolean;
+  updatedLabel: string;
 }
 
 export interface Review {
