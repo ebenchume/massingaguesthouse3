@@ -4,8 +4,8 @@
  */
 
 import { motion } from 'motion/react';
-import { Check } from 'lucide-react';
-import { ROOMS } from '../data/guestHouseData';
+import { Check, ExternalLink, Store } from 'lucide-react';
+import { GUEST_HOUSE_INFO, ROOMS } from '../data/guestHouseData';
 import type { RoomType } from '../types';
 import { OptimizedImage } from './OptimizedImage';
 
@@ -102,16 +102,46 @@ export function RoomsSection({ onSelectRoom }: RoomsSectionProps) {
           ))}
         </div>
 
-        <div className="mt-8 space-y-1.5 border-t border-[#1F2A30]/10 pt-5 text-sm text-[#1F2A30]/80 dark:border-[#EEE7DA]/10 dark:text-[#EEE7DA]/80">
+        <div className="mt-8 border-t border-[#1F2A30]/10 pt-5 text-sm text-[#1F2A30]/80 dark:border-[#EEE7DA]/10 dark:text-[#EEE7DA]/80">
           <p>
             Preços em Meticais (MT), por quarto e por noite, com pequeno-almoço
             incluído. Aceitamos Cash, M-Pesa, e-Mola, mKesh, POS BCI e Transferência.
           </p>
-          <p className="text-xs opacity-75">
-            Temos também lojas e escritórios disponíveis para arrendar — contacte-nos
-            para saber mais.
-          </p>
         </div>
+
+        {/* Commercial Store & Office Rental Portal Banner */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-6 flex flex-col justify-between gap-4 rounded-2xl border border-[#1F2A30]/12 bg-white p-6 shadow-xs dark:border-[#EEE7DA]/12 dark:bg-[#182830] sm:flex-row sm:items-center"
+        >
+          <div className="flex items-start gap-4">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E1F0F1] text-[#0F6F78] dark:bg-[#15333A] dark:text-[#9FDCE2]">
+              <Store className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div>
+              <h3 className="font-display text-lg font-semibold text-[#1F2A30] dark:text-[#EEE7DA]">
+                Aluguer de lojas e escritórios em Massinga
+              </h3>
+              <p className="mt-1 text-sm text-[#1F2A30]/75 dark:text-[#EEE7DA]/75">
+                Procura espaço comercial ou escritório no nosso edifício? Consulte as
+                lojas disponíveis e condições de arrendamento.
+              </p>
+            </div>
+          </div>
+
+          <a
+            href={GUEST_HOUSE_INFO.shopRentalUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-[#0F6F78] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0B4A52] dark:bg-[#2A9AA4] dark:text-[#0F1A1E] dark:hover:bg-[#9FDCE2]"
+          >
+            <span>Ver lojas para alugar</span>
+            <ExternalLink className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </motion.div>
       </div>
     </section>
   );

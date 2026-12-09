@@ -1,13 +1,79 @@
 /**
- * @fileoverview Site footer containing contact info, social channels, accepted
- * payment methods, and echpro, ei copyright attribution.
+ * @fileoverview Site footer containing contact info, shop rental portal link,
+ * accepted payment methods, live online visitor counter (/api/visits),
+ * and echpro, ei copyright attribution.
  */
 
-import { Facebook, Mail, Phone } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ExternalLink, Facebook, Mail, Phone } from 'lucide-react';
 import { GUEST_HOUSE_INFO } from '../data/guestHouseData';
 import { BrandLogo } from './BrandLogo';
 
+interface VisitStats {
+  total: number;
+  online: number;
+}
+
+function formatNumber(n: number): string {
+  return new Intl.NumberFormat('pt-PT').format(n);
+}
+
 export function Footer() {
+  const [visitStats, setVisitStats] = useState<VisitStats | null>(null);
+
+  useEffect(() => {
+    let sid = '';
+    let isNewVisit = false;
+
+    try {
+      sid = localStorage.getItem('mgh_sid') ?? '';
+      if (!sid) {
+        sid =
+          Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+        localStorage.setItem('mgh_sid', sid);
+      }
+      const lastVisit = parseInt(localStorage.getItem('mgh_ult') ?? '0', 10);
+      if (Date.now() - lastVisit > 1_800_000) {
+        isNewVisit = true;
+        localStorage.setItem('mgh_ult', String(Date.now()));
+      }
+    } catch {
+      sid = Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+      isNewVisit = true;
+    }
+
+    let cancelled = false;
+
+    const pingVisits = async (isInitial: boolean) => {
+      if (document.hidden && !isInitial) return;
+      try {
+        const query = `/api/visits?sid=${encodeURIComponent(sid)}${
+          isInitial && isNewVisit ? '&novo=1' : ''
+        }`;
+        const res = await fetch(query, { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = (await res.json()) as Partial<VisitStats>;
+        if (
+          !cancelled &&
+          typeof data.total === 'number' &&
+          typeof data.online === 'number'
+        ) {
+          setVisitStats({ total: data.total, online: data.online });
+        }
+      } catch {
+        // Ignore transient network errors quietly
+      }
+    };
+
+    pingVisits(true);
+    const interval = window.setInterval(() => pingVisits(false), 30_000);
+
+    return () => {
+      cancelled = true;
+      window.clearInterval(interval);
+    };
+  }, []);
+
   return (
     <footer
       id="contacto"
@@ -56,10 +122,10 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Direct Contact Details */}
+          {/* Direct Contact Details & Shop Rental Portal */}
           <div>
             <h4 className="font-display text-base font-semibold text-[#F3EEE3]">
-              Contacto
+              Contacto e Espaços
             </h4>
             <ul className="mt-3 space-y-2 text-sm text-[#F3EEE3]/80">
               <li>
@@ -89,10 +155,21 @@ export function Footer() {
                   Facebook: Massinga Guest House
                 </a>
               </li>
+              <li className="pt-1">
+                <a
+                  href={GUEST_HOUSE_INFO.shopRentalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-semibold text-[#F6D58E] hover:underline"
+                >
+                  <span>Aluguer de lojas e escritórios</span>
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </li>
             </ul>
           </div>
 
-          {/* Accepted Payments (clean unboxed typographic list) */}
+          {/* Accepted Payments */}
           <div>
             <h4 className="font-display text-base font-semibold text-[#F3EEE3]">
               Formas de pagamento
@@ -106,8 +183,36 @@ export function Footer() {
           </div>
         </div>
 
+        {/* Live Visitor & Online Counter */}
+        {visitStats && (
+          <div
+            aria-live="polite"
+            className="mt-9 flex flex-wrap items-center justify-center gap-6 text-sm text-[#F3EEE3]/85"
+          >
+            <span className="inline-flex items-center gap-2">
+              <span
+                aria-hidden="true"
+                className="h-2 w-2 rounded-full bg-[#3DBE6B]"
+              />
+              <strong className="font-display text-base font-semibold text-[#C9922F] tabular-nums">
+                {formatNumber(visitStats.online)}
+              </strong>{' '}
+              {visitStats.online === 1 ? 'visitante online agora' : 'online agora'}
+            </span>
+            <span aria-hidden="true" className="opacity-40">
+              ·
+            </span>
+            <span>
+              <strong className="font-display text-base font-semibold text-[#C9922F] tabular-nums">
+                {formatNumber(visitStats.total)}
+              </strong>{' '}
+              visitas no total
+            </span>
+          </div>
+        )}
+
         {/* Copyright Row */}
-        <div className="mt-10 border-t border-[#F3EEE3]/15 pt-6 text-center text-xs text-[#F3EEE3]/70">
+        <div className="mt-8 border-t border-[#F3EEE3]/15 pt-6 text-center text-xs text-[#F3EEE3]/70">
           © 2026 echpro, ei · Massinga Guest House. Todos os direitos reservados.
         </div>
       </div>

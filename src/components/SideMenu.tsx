@@ -165,6 +165,14 @@ export function SideMenu({
               </a>
               <div className="mt-4 space-y-2 text-xs text-[#1F2A30]/75 dark:text-[#EEE7DA]/75">
                 <a
+                  href={GUEST_HOUSE_INFO.shopRentalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 font-semibold text-[#0F6F78] hover:underline dark:text-[#9FDCE2]"
+                >
+                  <span>Aluguer de lojas e escritórios →</span>
+                </a>
+                <a
                   href={`tel:+${GUEST_HOUSE_INFO.phoneRaw}`}
                   className="flex items-center gap-2 hover:text-[#0F6F78] dark:hover:text-[#9FDCE2]"
                 >

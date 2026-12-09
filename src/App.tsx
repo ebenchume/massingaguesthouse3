@@ -31,6 +31,11 @@ const GallerySection = lazy(() =>
     default: m.GallerySection,
   })),
 );
+const VideoSection = lazy(() =>
+  import('./components/VideoSection').then((m) => ({
+    default: m.VideoSection,
+  })),
+);
 const LocationWeatherSection = lazy(() =>
   import('./components/LocationWeatherSection').then((m) => ({
     default: m.LocationWeatherSection,
@@ -143,17 +148,15 @@ export default function App() {
             <CurrencyCalculatorSection />
             <ExploreMassingaSection />
             <GallerySection />
-            <BookingSection
-              selectedRoom={selectedRoom}
-              onChangeRoom={setSelectedRoom}
-            />
+            <VideoSection />
             <LocationWeatherSection
               massingaWeather={massingaWeather}
               weatherError={weatherError}
             />
-            <div className="mx-auto max-w-[1160px] px-5 sm:px-6">
-              <hr className="border-[#1F2A30]/10 dark:border-[#EEE7DA]/10" />
-            </div>
+            <BookingSection
+              selectedRoom={selectedRoom}
+              onChangeRoom={setSelectedRoom}
+            />
             <ReviewsSection />
             <NewsletterSection />
           </Suspense>
