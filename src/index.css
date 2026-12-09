@@ -1,6 +1,11 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme {
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Lato', system-ui, -apple-system, sans-serif;
+}
+
 /* ==========================================================================
    Massinga Guest House — Design System & Tokens
    Palette: Brand Crimson (#B02A30), Indian Ocean Teal (#0F6F78),
@@ -9,8 +14,8 @@
 
 @layer base {
   :root {
-    --font-display: 'Fraunces', Georgia, serif;
-    --font-sans: 'Karla', system-ui, -apple-system, sans-serif;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Lato', system-ui, -apple-system, sans-serif;
   }
 
   html {
