@@ -1,0 +1,62 @@
+========================================
+  MASSINGA GUEST HOUSE — Site pronto
+========================================
+
+Conteúdo deste pacote
+---------------------
+  index.html     → página principal
+  styles.css     → estilos (minificados)
+  imagens/       → logotipo + fotos otimizadas (WebP + JPG)
+  LEIA-ME.txt    → este ficheiro
+
+Como publicar no seu domínio (.com / .mz)
+-----------------------------------------
+1. Compre ou use um domínio (ex: massingaguesthouse.co.mz ou .com)
+2. Contrate alojamento (hosting) com suporte a ficheiros estáticos
+   Exemplos: Hostinger, cPanel, Netlify, GitHub Pages, Cloudflare Pages
+3. Envie TODOS os ficheiros desta pasta para a pasta pública do site
+   (normalmente chamada public_html, www ou htdocs)
+4. Garanta que a estrutura fica assim no servidor:
+
+   public_html/
+   ├── index.html
+   ├── styles.css
+   ├── LEIA-ME.txt  (opcional)
+   └── imagens/
+       ├── logo.png
+       ├── logo.webp
+       ├── foto1.jpg / foto1.webp
+       └── ...
+
+5. Abra o seu domínio no navegador — o site deve aparecer.
+
+Notas importantes
+-----------------
+• As reservas abrem o WhatsApp com a mensagem já preenchida
+  (número: +258 877 109 926).
+• Os comentários ficam gravados no navegador do visitante
+  (localStorage) — não vão para um servidor.
+• Newsletter abre o email do guest house para o visitante enviar.
+• CONTADOR DE VISITAS / ONLINE: usa o ficheiro contador.php, que
+  tem de ser enviado para a mesma pasta que o index.html.
+  Requer alojamento com PHP (Hostinger, cPanel, etc.). A pasta
+  precisa de permissão de escrita (o ficheiro contador-dados.json
+  é criado automaticamente). Em Netlify / GitHub Pages / Cloudflare
+  Pages (sem PHP) o contador fica escondido e o site funciona normal.
+  Para começar a contar de um número, crie contador-dados.json com:
+  {"total":0,"online":{}}
+• Imagens usam WebP (rápido) com fallback JPG.
+• O logotipo aparece no cabeçalho e no rodapé.
+
+Personalizar mais tarde
+-----------------------
+• Para mudar o número de WhatsApp: procure "877109926" no index.html
+• Para mudar o email: procure "massingaguesthouse@gmail.com"
+• Para adicionar Facebook/Instagram: edite os links no rodapé
+
+Suporte técnico básico
+----------------------
+Se as imagens não aparecerem, confirme que a pasta "imagens"
+foi enviada para o servidor junto com o index.html.
+
+© 2026 Massinga Guest House

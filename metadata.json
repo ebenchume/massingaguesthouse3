@@ -1,0 +1,6 @@
+{
+  "name": "Massinga Guest House",
+  "description": "Quartos confortáveis em Massinga, Moçambique, junto às bombas Chilongua. Wi-Fi grátis, ar condicionado, água quente, pequeno-almoço incluído e parqueamento seguro.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

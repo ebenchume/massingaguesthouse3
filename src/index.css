@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   Massinga Guest House — Design System & Tokens
+   Palette: Brand Crimson (#B02A30), Indian Ocean Teal (#0F6F78),
+            Warm Sand (#FBF7F0 / #F2E9DA), Gold Accent (#C9922F)
+   ========================================================================== */
+
+@layer base {
+  :root {
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-sans: 'Karla', system-ui, -apple-system, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 76px;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  /* Ensure accessible visible focus ring across all controls */
+  :focus-visible {
+    outline: 3px solid #C9922F;
+    outline-offset: 2px;
+  }
+}
+
+/* Shimmer skeleton for progressive image loading */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.img-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(15, 111, 120, 0.06) 25%,
+    rgba(201, 146, 47, 0.1) 50%,
+    rgba(15, 111, 120, 0.06) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .img-skeleton {
+    animation: none;
+  }
+}
