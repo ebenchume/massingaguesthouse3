@@ -236,8 +236,15 @@ export function Footer() {
         )}
 
         {/* Copyright Row */}
-        <div className="mt-8 border-t border-[#F3EEE3]/15 pt-6 text-center text-xs text-[#F3EEE3]/70">
-          © 2026 echpro, ei · Massinga Guest House. Todos os direitos reservados.
+        <div className="mt-8 border-t border-[#F3EEE3]/15 pt-6 text-center text-xs text-[#F3EEE3]/75">
+          © 2026{' '}
+          <a
+            href="mailto:ebenchume@sapo.mz"
+            className="font-semibold text-[#F6D58E] underline-offset-4 transition-colors hover:text-white hover:underline"
+          >
+            echpro, ei
+          </a>{' '}
+          · Massinga Guest House. Todos os direitos reservados.
         </div>
       </div>
     </footer>
