@@ -39,6 +39,7 @@ export const GUEST_HOUSE_INFO = {
   phoneRaw: '258877109926',
   email: 'massingaguesthouse@gmail.com',
   facebookUrl: 'https://www.facebook.com/profile.php?id=61577236385273',
+  instagramUrl: 'https://www.instagram.com/massinga_guesthouse/',
   shopRentalUrl: 'https://centroimobiliaria.ai.studio/',
   coordinates: {
     lat: -23.31517477522406,

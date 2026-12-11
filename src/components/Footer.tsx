@@ -5,9 +5,10 @@
  */
 
 import { useEffect, useState } from 'react';
-import { ExternalLink, Facebook, Mail, Phone } from 'lucide-react';
+import { ExternalLink, Mail } from 'lucide-react';
 import { GUEST_HOUSE_INFO } from '../data/guestHouseData';
 import { BrandLogo } from './BrandLogo';
+import { FacebookIcon, InstagramIcon, WhatsAppIcon } from './SocialIcons';
 
 interface VisitStats {
   total: number;
@@ -99,22 +100,35 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#F3EEE3]/30 text-[#F3EEE3] transition-colors hover:border-[#B02A30] hover:bg-[#B02A30]"
+                title="WhatsApp"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#F3EEE3]/30 text-[#F3EEE3] transition-colors hover:border-[#25D366] hover:bg-[#25D366] hover:text-[#0F1A1E]"
               >
-                <Phone className="h-4 w-4" aria-hidden="true" />
+                <WhatsAppIcon className="h-4 w-4" />
               </a>
               <a
                 href={GUEST_HOUSE_INFO.facebookUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook oficial"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#F3EEE3]/30 text-[#F3EEE3] transition-colors hover:border-[#B02A30] hover:bg-[#B02A30]"
+                title="Facebook"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#F3EEE3]/30 text-[#F3EEE3] transition-colors hover:border-[#1877F2] hover:bg-[#1877F2] hover:text-white"
               >
-                <Facebook className="h-4 w-4" aria-hidden="true" />
+                <FacebookIcon className="h-4 w-4" />
+              </a>
+              <a
+                href={GUEST_HOUSE_INFO.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram oficial"
+                title="Instagram"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#F3EEE3]/30 text-[#F3EEE3] transition-colors hover:border-[#E4405F] hover:bg-[#E4405F] hover:text-white"
+              >
+                <InstagramIcon className="h-4 w-4" />
               </a>
               <a
                 href={`mailto:${GUEST_HOUSE_INFO.email}`}
                 aria-label="Email"
+                title="Email"
                 className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#F3EEE3]/30 text-[#F3EEE3] transition-colors hover:border-[#B02A30] hover:bg-[#B02A30]"
               >
                 <Mail className="h-4 w-4" aria-hidden="true" />
@@ -153,6 +167,16 @@ export function Footer() {
                   className="hover:text-[#9FDCE2]"
                 >
                   Facebook: Massinga Guest House
+                </a>
+              </li>
+              <li>
+                <a
+                  href={GUEST_HOUSE_INFO.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#9FDCE2]"
+                >
+                  Instagram: @massinga_guesthouse
                 </a>
               </li>
               <li className="pt-1">

@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { GUEST_HOUSE_INFO, SIDE_MENU_LINKS } from '../data/guestHouseData';
 import { BrandLogo } from './BrandLogo';
+import { FacebookIcon, InstagramIcon, WhatsAppIcon } from './SocialIcons';
 
 interface SideMenuProps {
   isOpen: boolean;
@@ -182,6 +183,35 @@ export function SideMenu({
                 <div className="flex items-start gap-2">
                   <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#B02A30]" aria-hidden="true" />
                   <span>{GUEST_HOUSE_INFO.address}</span>
+                </div>
+                <div className="flex items-center gap-2.5 pt-2">
+                  <a
+                    href={`https://wa.me/${GUEST_HOUSE_INFO.phoneRaw}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="WhatsApp"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#1F2A30]/15 bg-white text-[#1F2A30] transition-colors hover:border-[#25D366] hover:bg-[#25D366] hover:text-[#0F1A1E] dark:border-[#EEE7DA]/15 dark:bg-[#182830] dark:text-[#EEE7DA]"
+                  >
+                    <WhatsAppIcon className="h-4 w-4" />
+                  </a>
+                  <a
+                    href={GUEST_HOUSE_INFO.facebookUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Facebook oficial"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#1F2A30]/15 bg-white text-[#1F2A30] transition-colors hover:border-[#1877F2] hover:bg-[#1877F2] hover:text-white dark:border-[#EEE7DA]/15 dark:bg-[#182830] dark:text-[#EEE7DA]"
+                  >
+                    <FacebookIcon className="h-4 w-4" />
+                  </a>
+                  <a
+                    href={GUEST_HOUSE_INFO.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram oficial"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#1F2A30]/15 bg-white text-[#1F2A30] transition-colors hover:border-[#E4405F] hover:bg-[#E4405F] hover:text-white dark:border-[#EEE7DA]/15 dark:bg-[#182830] dark:text-[#EEE7DA]"
+                  >
+                    <InstagramIcon className="h-4 w-4" />
+                  </a>
                 </div>
               </div>
             </div>
