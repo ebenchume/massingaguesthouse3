@@ -10,6 +10,7 @@ import {
   MapPin,
   Moon,
   Phone,
+  Smartphone,
   Sun,
   X,
 } from 'lucide-react';
@@ -22,6 +23,8 @@ interface SideMenuProps {
   onClose: () => void;
   isDark: boolean;
   onToggleTheme: () => void;
+  isAppInstalled: boolean;
+  onInstallApp: () => void;
 }
 
 export function SideMenu({
@@ -29,6 +32,8 @@ export function SideMenu({
   onClose,
   isDark,
   onToggleTheme,
+  isAppInstalled,
+  onInstallApp,
 }: SideMenuProps) {
   // Lock background scroll and listen for Escape key while drawer is open
   useEffect(() => {
@@ -133,8 +138,8 @@ export function SideMenu({
                 ))}
               </ul>
 
-              {/* Quick Theme Toggle */}
-              <div className="mt-6 border-t border-[#1F2A30]/10 pt-5 dark:border-[#EEE7DA]/10">
+              {/* Quick Theme Toggle & Mobile App Install */}
+              <div className="mt-6 space-y-2.5 border-t border-[#1F2A30]/10 pt-5 dark:border-[#EEE7DA]/10">
                 <button
                   type="button"
                   onClick={onToggleTheme}
@@ -152,6 +157,23 @@ export function SideMenu({
                     {isDark ? 'Ativar claro' : 'Ativar escuro'}
                   </span>
                 </button>
+
+                {!isAppInstalled && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      onInstallApp();
+                    }}
+                    className="flex min-h-[44px] w-full cursor-pointer items-center justify-between rounded-xl border border-[#0F6F78]/30 bg-[#E1F0F1]/70 px-4 py-2.5 text-sm font-semibold text-[#0F6F78] transition-colors hover:bg-[#0F6F78] hover:text-white dark:border-[#2A9AA4]/35 dark:bg-[#15333A] dark:text-[#9FDCE2] dark:hover:bg-[#2A9AA4] dark:hover:text-[#0F1A1E]"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <Smartphone className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      Instalar App Móvel
+                    </span>
+                    <span className="text-xs opacity-80">Android / iOS</span>
+                  </button>
+                )}
               </div>
             </nav>
 

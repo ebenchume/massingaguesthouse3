@@ -5,7 +5,7 @@
  */
 
 import { useEffect, useState } from 'react';
-import { ExternalLink, Mail } from 'lucide-react';
+import { ExternalLink, Mail, Smartphone } from 'lucide-react';
 import { GUEST_HOUSE_INFO } from '../data/guestHouseData';
 import { BrandLogo } from './BrandLogo';
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from './SocialIcons';
@@ -19,7 +19,12 @@ function formatNumber(n: number): string {
   return new Intl.NumberFormat('pt-PT').format(n);
 }
 
-export function Footer() {
+interface FooterProps {
+  isAppInstalled?: boolean;
+  onInstallApp?: () => void;
+}
+
+export function Footer({ isAppInstalled = false, onInstallApp }: FooterProps) {
   const [visitStats, setVisitStats] = useState<VisitStats | null>(null);
 
   useEffect(() => {
@@ -204,6 +209,16 @@ export function Footer() {
             <p className="mt-3 text-xs text-[#F3EEE3]/65">
               Pequeno-almoço incluído em todas as estadias.
             </p>
+            {!isAppInstalled && onInstallApp && (
+              <button
+                type="button"
+                onClick={onInstallApp}
+                className="mt-5 inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full border border-[#F6D58E]/40 bg-[#F3EEE3]/10 px-4 py-2 text-xs font-semibold text-[#F6D58E] transition-colors hover:border-[#F6D58E] hover:bg-[#F6D58E] hover:text-[#0F2E36]"
+              >
+                <Smartphone className="h-4 w-4" aria-hidden="true" />
+                <span>Instalar App (Android &amp; iOS)</span>
+              </button>
+            )}
           </div>
         </div>
 

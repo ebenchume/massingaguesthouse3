@@ -9,11 +9,17 @@ import { MotionConfig } from 'motion/react';
 import { GUEST_HOUSE_INFO } from './data/guestHouseData';
 import { fetchWeatherForecast } from './services/weatherService';
 import type { RoomType, WeatherSnapshot } from './types';
+import { usePWAInstall } from './hooks/usePWAInstall';
 import { Header } from './components/Header';
 import { SideMenu } from './components/SideMenu';
 import { Hero } from './components/Hero';
 import { AboutSection } from './components/AboutSection';
 import { RoomsSection } from './components/RoomsSection';
+import { OfflineIndicator } from './components/OfflineIndicator';
+import {
+  PWAInstallFloatingBanner,
+  PWAInstallModal,
+} from './components/PWAInstallModal';
 
 // Lazy-load secondary below-the-fold sections to keep initial load fast
 const CurrencyCalculatorSection = lazy(() =>
@@ -62,11 +68,19 @@ const Footer = lazy(() =>
 
 export default function App() {
   const [isSideMenuOpen, setIsSideMenuOpen] = useState(false);
+  const [isInstallModalOpen, setIsInstallModalOpen] = useState(false);
   const [selectedRoom, setSelectedRoom] = useState<RoomType>('Quarto Casal');
   const [massingaWeather, setMassingaWeather] = useState<WeatherSnapshot | null>(
     null,
   );
   const [weatherError, setWeatherError] = useState(false);
+  const {
+    canPromptNatively,
+    isInstalled,
+    isIOS,
+    isAndroid,
+    triggerNativeInstall,
+  } = usePWAInstall();
 
   const [isDark, setIsDark] = useState<boolean>(() => {
     try {
@@ -118,6 +132,14 @@ export default function App() {
     }
   }, []);
 
+  const handleInstallAppClick = useCallback(async () => {
+    if (canPromptNatively) {
+      const accepted = await triggerNativeInstall();
+      if (accepted) return;
+    }
+    setIsInstallModalOpen(true);
+  }, [canPromptNatively, triggerNativeInstall]);
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-[#FBF7F0] text-[#1F2A30] transition-colors duration-200 dark:bg-[#0F1A1E] dark:text-[#EEE7DA]">
@@ -131,6 +153,8 @@ export default function App() {
           onClose={() => setIsSideMenuOpen(false)}
           isDark={isDark}
           onToggleTheme={() => setIsDark((prev) => !prev)}
+          isAppInstalled={isInstalled}
+          onInstallApp={handleInstallAppClick}
         />
 
         <main>
@@ -163,8 +187,26 @@ export default function App() {
         </main>
 
         <Suspense fallback={null}>
-          <Footer />
+          <Footer
+            isAppInstalled={isInstalled}
+            onInstallApp={handleInstallAppClick}
+          />
         </Suspense>
+
+        <PWAInstallFloatingBanner
+          onOpenModal={() => setIsInstallModalOpen(true)}
+        />
+
+        <PWAInstallModal
+          isOpen={isInstallModalOpen}
+          onClose={() => setIsInstallModalOpen(false)}
+          canPromptNatively={canPromptNatively}
+          isIOS={isIOS}
+          isAndroid={isAndroid}
+          onNativeInstall={triggerNativeInstall}
+        />
+
+        <OfflineIndicator />
       </div>
     </MotionConfig>
   );
