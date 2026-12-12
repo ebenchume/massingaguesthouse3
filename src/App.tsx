@@ -12,6 +12,7 @@ import type { RoomType, WeatherSnapshot } from './types';
 import { usePWAInstall } from './hooks/usePWAInstall';
 import { Header } from './components/Header';
 import { SideMenu } from './components/SideMenu';
+import { FestiveNoticeBanner } from './components/FestiveNoticeBanner';
 import { Hero } from './components/Hero';
 import { AboutSection } from './components/AboutSection';
 import { RoomsSection } from './components/RoomsSection';
@@ -158,6 +159,7 @@ export default function App() {
         />
 
         <main>
+          <FestiveNoticeBanner />
           <Hero weather={massingaWeather} />
           <AboutSection />
           <RoomsSection onSelectRoom={handleSelectRoom} />
